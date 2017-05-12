@@ -29,31 +29,32 @@ Class name must match file name
 A class is a template or blueprint for creating object   
 
 ## classes can contain 1. Data (or state) 2. Subroutines (methods)
-class Person {
-    //Instance variables (data or "state")
-    String name;
-    int age;
-
-    //Classes can contain
-
-    //1. Data
-    //2. Subroutines (methods)
-}
-
-public class Application {
-
-    public static void main(String[] args) {
-
-        Person person1 =  new Person();
-
-        person1.name = "Jet Yue";
-        person1.age = 15;
-
-        Person person2 = new Person();
-        person2.name = "Renee";
-        person2.age = 11;
+    class Person {
+        //Instance variables (data or "state")
+        String name;
+        int age;
+    
+        //Classes can contain
+    
+        //1. Data
+        //2. Subroutines (methods)
     }
-}
+    
+    public class Application {
+    
+        public static void main(String[] args) {
+    
+            Person person1 =  new Person();
+    
+            person1.name = "Jet Yue";
+            person1.age = 15;
+    
+            Person person2 = new Person();
+            person2.name = "Renee";
+            person2.age = 11;
+        }
+    }
+
 
 
 
