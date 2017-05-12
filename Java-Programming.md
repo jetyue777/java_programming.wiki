@@ -10,3 +10,6 @@ boolean
 byte 8 bits of data
 
 # String:
+non primitive type, actually a class or a type of object (String) uppercase
+
+
