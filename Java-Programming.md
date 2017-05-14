@@ -55,6 +55,35 @@ A class is a template or blueprint for creating object
         }
     }
 
+# Methods/Subroutines:   
+Methods should always start with lower case letter (except constructor)
+    class Person {
+        // Instance variables (data or "state")
+        String name;
+        int age;
+    
+        // Class can contain 1 Data 2 Subroutines (methods)
+        public void speak() {
+            System.out.println("My name is: " + this.name + " and my age is: " + this.age);
+            //this is redundant here
+        }
+    
+    }
+
+# Getters and Return Values:   
+void before function name means method does not return anything    
+int functionName() { return 3; }   
+
+### Getters   
+Methods that returns private data of a class instance.   
+int getAge() { return name; //or return this.name;}
+
+# Method Parameters:   
+Pass data to the methods:   
+    public void speak(String text) {
+        System.out.println(text);
+    }   
+
 
 
 
