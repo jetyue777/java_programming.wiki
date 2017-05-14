@@ -56,7 +56,8 @@ A class is a template or blueprint for creating object
     }
 
 # Methods/Subroutines:   
-Methods should always start with lower case letter (except constructor)
+Methods should always start with lower case letter (except constructor)   
+
     `class Person {   `
         `// Instance variables (data or "state")`
         `String name;`
@@ -65,7 +66,7 @@ Methods should always start with lower case letter (except constructor)
         `// Class can contain 1 Data 2 Subroutines (methods)`
         `public void speak() {`
             `System.out.println("My name is: " + this.name + " and my age is: " + this.age);`
-            `//this is redundant here`
+            `//this is redundant here, not needed`
         `}`
     
     `}`
@@ -85,6 +86,54 @@ Pass data to the methods:
     `}   `
 
 # Setters and "this":   
+Settter methods to set internal class instance data (usually private data)    
+### Encapsulate the data - Encapsulation:   
+
+    public void setName(String name) {//local variable here (name) masks the instance variable, so use "this"
+        this.name = name;
+    }   
+Within an instance method or a constructor, this is a reference to the current object — the object whose method or constructor is being called. You can refer to any member of the current object from within an instance method or a constructor by using this.    
+### "this" is mainly used in setters when ambiguity happens    
+(local scope variable with the same name as class instance variable)   
+
+# Constructors:   
+### Special method that gets run every time you create a instance of the class.   
+        Person person1 = new Person(); //runs Person constructor
+
+### Constructors does not have return type, and name need to match the name of the class. First letter capital   
+  
+    class Person {
+        public Person() {
+            System.out.println("inside Person constructor");
+        }
+
+### Constructor is used for initialization of instance variables, and you can have multiple constructors in ONE class   
+Java automatically select the right constructor depending on the parameters passed in.   
+Able to call one constructor within another.   
+
+    class Person {
+        public Person() {
+            this("bob"); //Calling constructor within a constructor need to be at the first line
+            System.out.println("inside Person constructor");
+        }
+
+        public Person(String name) {
+            this(28);
+            this.name = name;
+        }
+
+        public Person(int age) {
+            this.age = age;
+        }   
+
+
+
+     
+
+
+
+
+
 
 
 
