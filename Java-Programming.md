@@ -57,7 +57,7 @@ A class is a template or blueprint for creating object
 
 # Methods/Subroutines:   
 Methods should always start with lower case letter (except constructor)
-    class Person {
+    class Person {   
         // Instance variables (data or "state")
         String name;
         int age;
@@ -80,9 +80,9 @@ int getAge() { return name; //or return this.name;}
 
 # Method Parameters:   
 Pass data to the methods:   
-    public void speak(String text) {
-        System.out.println(text);
-    }   
+    `public void speak(String text) {`
+        `System.out.println(text);`
+    `}   `
 
 
 
