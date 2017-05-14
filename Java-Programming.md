@@ -138,6 +138,7 @@ does not belong to each instance of the class.
         private int age;
     
         public static String description;  //class variable   
+can use static variable to set id for each instance object   
 
 ### Static methods belongs to the class itself, only one copy. Can not access instance data   
 ### Instance methods can access static data/variables    
@@ -145,6 +146,27 @@ does not belong to each instance of the class.
 Constant variables have upper case letters   
 ### Final is Java's constant   
     public static final double PI = 3.14159265358979323846;    
+
+
+# String Builder, String Buffer, String Formatting:   
+### StringBuilder (not thread safe) is a more memory efficient way of appending text than "+"   
+### StringBuff is the thread safe version of StringBuilder   
+if create multithread version, then use StringBuffer.   
+
+# toString Method:    
+### all object has the "Object" class as the ultimate parent   
+class instance object inherit "Object" class methods, and "toString" is one of them.   
+
+# Inheritance:   
+### Child class inherits from Parent class by using "extends" keywords   
+    public class Car extends Robot {
+        public void wipeWindShield() {
+            System.out.println("Wiping windshields.");
+        }
+    }
+child class instance can use parent class methods   
+child class instance can override parent class methods   
+Don't override variables   
 
 
 
