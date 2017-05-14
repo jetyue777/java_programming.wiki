@@ -127,6 +127,29 @@ Able to call one constructor within another.
         }   
 
 
+# Static and Final key word   
+Most class instance member variables are declared as private or protected.   
+### Static member variables belong to the class and there's only one copy;   
+does not belong to each instance of the class.    
+    class Person {
+    
+        // Instance variables (data or "state")
+        private String name;  //instance variable 
+        private int age;
+    
+        public static String description;  //class variable   
+
+### Static methods belongs to the class itself, only one copy. Can not access instance data   
+### Instance methods can access static data/variables    
+### One common use of Static methods is         System.out.println(Math.PI);   
+Constant variables have upper case letters   
+### Final is Java's constant   
+    public static final double PI = 3.14159265358979323846;    
+
+
+
+
+
 
      
 
