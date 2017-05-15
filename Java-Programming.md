@@ -168,8 +168,56 @@ child class instance can use parent class methods
 child class instance can override parent class methods   
 Don't override variables   
 
+# Packages:   
+###Packages performs two functions:   
+1. Organize your code 2. Detect duplicate class names inside same package   
+###Package name is lower case:   
+Package statement should always be the first part of the file.   
+
+    package ocean;
+    
+    
+    public class Fish {
+    }   
+
+To use packaged class inside another class, need to import:   
+`import ocean.Fish;`   
+
+Packages are hierarchical in Java, so we can have packages inside packages.   
+Subpackages are separated by dots.   
+
+###There is a convention in Java to create world wide UNIQUE package names (no conflict when people use your package)   
+eg. com.td.dcts.eso.td-eso-wealth-experience   
 
 
+# Interface:   
+Start with upper case letter.   
+### Interface can not have any code body. Only contains function declaration, not function definition.  
+Interface need to be implemented by class to use the methods inside, and a class can implement any number of interfaces.   
+ Class can extend ONE parent class, but can implement as many.  
+     public interface Info {
+        public void showInfo();
+    
+    }
+    public class Machine implements Info{
+        private int id = 7;
+    
+        public void start() {
+            System.out.println("Machine started!");
+        }
+    
+        @Override
+        public void showInfo() {
+            System.out.println("Machine id is: " + id);
+        }
+    }
+
+------------------------------------------------------------------------------
+        Info info1 = new Machine();
+        info1.showInfo();
+
+        Info info2 = new Person();
+        info2.showInfo();
 
 
 
