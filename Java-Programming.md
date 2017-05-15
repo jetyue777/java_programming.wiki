@@ -194,7 +194,8 @@ eg. com.td.dcts.eso.td-eso-wealth-experience
 Start with upper case letter.   
 ### Interface can not have any code body. Only contains function declaration, not function definition.  
 Interface need to be implemented by class to use the methods inside, and a class can implement any number of interfaces.   
- Class can extend ONE parent class, but can implement as many.  
+ Class can extend ONE parent class, but can implement as many.   
+
      public interface Info {
         public void showInfo();
     
@@ -219,9 +220,28 @@ Interface need to be implemented by class to use the methods inside, and a class
         Info info2 = new Person();
         info2.showInfo();
 
+#Public, Private, Protected function:   
+Access level modifiers/Access specifiers:  
+### public means you can access the variable/method anywhere.   
+
+    public class Plant {
+        
+        //bad practice
+        public String name;
+    
+        public Plant() {
+            name = "Freddy";
+        }
+    }
+bad practice above. We usually want to hide/encapsulate instance variable from the world. And only allow people access it through methods.    
+
+# private   
+only accessible within the class itself.   
+
+# protected   
+only accessible within the class itself, child extended classes AND anywhere in the same package.   
 
 
-     
 
 
 
