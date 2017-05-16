@@ -235,12 +235,53 @@ Access level modifiers/Access specifiers:
     }
 bad practice above. We usually want to hide/encapsulate instance variable from the world. And only allow people access it through methods.    
 
-# private   
+### private   
 only accessible within the class itself.   
 
-# protected   
+### protected   
 only accessible within the class itself, child extended classes AND anywhere in the same package.   
 
+### no access specifier   
+`int height; //inside class`   
+package level visibility    
+
+
+# Polymorphism:   
+object oriented concept (many shapes)   
+if you have a child class instance of a parent class, you can always use the child class anywhere as you would use the parent class   
+    
+    public class App {
+        public static void main(String[] args) {
+    
+            Plant plant1 = new Plant();  //parent class
+            Tree tree = new Tree();  //child class
+    
+            Plant plant2 = plant1;
+            Plant plant3 = tree;
+            plant3.grow(); //runs grow() method in tree class (grow need to be in both class)
+        }
+    
+    
+    }   
+
+
+# Encapsulation and the API Docs:   
+encapsulate private instance variable inside class and expose public API for other class to use outside this class.   
+Set or Get to private instance variable outside the class, then need to use getters and setters.   
+
+### General Rule Is:   
+1. You want to make everything(data and methods) you can private in a class, if you can't make it private,   
+2. If need to be accessible inside a child class, then make it protected.   
+3. Finally, if you want your end user to be able to use, make it public, but not to make data public except constant (static)   
+The idea is to avoid creating cross linkage between class (tightly coupled). only with a few methods that are public that don't change very often   
+Hide away the implementation details of your class.   
+API document usually only shows public methods because end use can not use private methods of a class.   
+
+
+# Casting Numerical Values:   
+        double d = 3.33;
+        int i = (int)d;
+        System.out.println(i);  //outputs 3    
 
 
 
