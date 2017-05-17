@@ -283,8 +283,71 @@ API document usually only shows public methods because end use can not use priva
         int i = (int)d;
         System.out.println(i);  //outputs 3    
 
+# Upcasting and Downcasting:    
+  
+public static void main(String[] args) {
+
+        Machine machine1 = new Machine();  //parent class, has snap method
+
+        Camera camera1 = new Camera();  //child class, has start and snap method
+
+        machine1.start();
+        camera1.start();
+        camera1.snap();
+
+        //Upcasting
+        Machine machine2 = camera1;
+        machine2.start();  //works
+        //error: machine2.snap();
+
+        //Downcasting
+        Machine machine3 = new Camera();
+        Camera camera2 = (Camera)machine3;
+        camera2.start();
+        camera2.snap();
+
+        // Doesn't work --- runtime error
+        //Exception in thread "main" java.lang.ClassCastException: Machine cannot be cast to Camera
+        Machine machine4 = new Machine();
+        Camera camera3 = (Camera)machine4;
+        camera3.start();
+        camera3.snap();
+    }
+### Upcasting is safe, guaranteed by polymorphism    
+
+# Generics:   
+### A generic class is a class that can work with different objects, and you specify what type of object it can work with when you create object from the class.    
+`public class ArrayList<E> extends AbstractList<E>`
+        `implements List<E>, RandomAccess, Cloneable, java.io.Serializable`    
 
 
+    public static void main(String[] args) {
+
+        ////////////////Before Java 5 ////////////////////
+        ArrayList list = new ArrayList();
+        list.add("apple");
+        list.add("banana");
+        list.add("orange");
+
+        String fruit = (String) list.get(2);
+        System.out.println(fruit);
+
+        //Generics is introduced (modern style)
+        ArrayList<String> strings= new ArrayList<>();
+
+        strings.add("cat");
+        strings.add("dog");
+        strings.add("bill");
+
+        String animal = strings.get(1);
+        System.out.println(animal);
+
+        //////////////There can be more than one type argument////////////
+        HashMap<Integer, String> map = new HashMap<>();
+
+    }   
+
+#Generics and Wildcards:   
 
 
 
