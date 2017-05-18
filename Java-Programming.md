@@ -347,7 +347,157 @@ public static void main(String[] args) {
 
     }   
 
-#Generics and Wildcards:   
+# Generics and Wildcards:   
+
+### ? is the wildcard   
+ArrayList<?> means ArrayList of unknown type   
+    import java.util.ArrayList;
+    
+    class Machine {
+    
+        @Override
+        public String toString() {
+            return "I am a machine";
+        }
+    
+        public void start() {
+            System.out.println("Machine starting.");
+        }
+    
+    }
+    
+    class Camera extends Machine {
+        @Override
+        public String toString() {
+            return "I am a camera";
+        }
+    
+        public void snap() {
+            System.out.println("snap!");
+        }
+    }
+    
+    public class App {
+    
+        public static void main(String[] args) {
+    
+            ArrayList<Machine> list1 = new ArrayList<Machine>();
+    
+            list1.add(new Machine());
+            list1.add(new Machine());
+    
+            ArrayList<Camera> list2 = new ArrayList<Camera>();
+    
+            list2.add(new Camera());
+            list2.add(new Camera());
+    
+            showList(list2);
+            showList2(list1);
+            showList3(list1);
+        }
+    
+        //ArrayList of child class is not a subclass of the ArrayList of parent class
+        //ArrayList of camera is not a subclass of ArrayList of Machine
+        //extends Machine is the upper bound
+        public static void showList(ArrayList<? extends Machine> list) {
+            for (Machine value : list) {
+                System.out.println(value);
+                value.start();
+            }
+    
+        }
+    
+        public static void showList2(ArrayList<? super Camera> list) {
+            for (Object value : list) {
+                System.out.println(value);
+            }
+        }
+    
+        public static void showList3(ArrayList<?> list) {
+            for (Object value : list) {
+                System.out.println(value);
+            }
+        }
+    
+    
+    }
+
+# Anonymous Classes:    
+    class Machine {
+        public void start() {
+            System.out.println("Starting machine ...");
+        }
+    }
+    
+    interface Plant {
+        public void grow();
+    }
+    
+    public class App {
+    
+        public static void main(String[] args) {
+    
+            // This is equivalent to creating a class that "extends"
+            // Machine and overrides the start method.
+            Machine machine1 = new Machine() {
+                @Override
+                public void start() {
+                    System.out.println("Camera snapping ....");
+                }
+                //if override a method in class, then the class is no longer that class
+            };
+    
+            machine1.start();
+            System.out.println(machine1.getClass());  //machine1 class is not machine anymore
+            //class App$1, a child class of machine that does not have a name
+    
+            // This is equivalent to creating a class that "implements"
+            // the Plant interface
+            Plant plant1 = new Plant() {
+                @Override
+                public void grow() {
+                    System.out.println("Plant growing");
+    
+                }
+            };
+    
+            plant1.grow();
+            System.out.println(plant1.getClass());
+            //class App$2 
+        }
+    }     
+
+# Reading Files using Scanner:   
+    import java.io.File;
+    import java.io.FileNotFoundException;
+    import java.util.Scanner;
+    
+    
+    public class App {
+    
+        public static void main(String[] args) throws FileNotFoundException {
+            //String fileName = "C:/Users/John/Desktop/example.txt";
+            String fileName = "/Users/jetyue/Desktop/JEttesting.txt";
+    
+            File textFile = new File(fileName);
+    
+            Scanner in = new Scanner(textFile);
+    
+            int count = 1;
+    
+            while (in.hasNextLine()) {
+                String line = in.nextLine();
+                if(line!= null && !line.isEmpty()) {
+                    System.out.println(count + ": " + line);
+                }
+                count++;
+            }
+    
+            in.close();
+        }
+    
+    }
+
 
 
 
