@@ -499,8 +499,117 @@ ArrayList<?> means ArrayList of unknown type
     }
 
 
+# Handling Exceptions:   
+
+### Part of the error handling mechanism:   
+### First way of handling error:   
+ 
+    public class App {
+     
+        public static void main(String[] args) throws FileNotFoundException {
+             
+            File file = new File("test.txt");
+             
+            FileReader fr = new FileReader(file);
+        }
+     
+    }
+### Second way of handling error:    
+ 
+    public class App {
+     
+        public static void main(String[] args) {
+            File file = new File("test.txt");
+     
+            try {
+                FileReader fr = new FileReader(file);
+                 
+                // This will not be executed if an exception is thrown.
+                System.out.println("Continuing ....");
+            } catch (FileNotFoundException e) {
+                System.out.println("File not found: " + file.toString());
+            }
+     
+            System.out.println("Finished.");
+        }
+     
+    }
+
+### Should avoid application to produce stack trace:   
+
+# Multiple Exceptions:   
+
+ 
+    public class Test {
+        public void run() throws IOException, ParseException {
+             
+             
+            //throw new IOException();
+             
+            throw new ParseException("Error in command list.", 2);
+             
+             
+        }
+         
+        public void input() throws IOException, FileNotFoundException {
+             
+        }
+    }
 
 
 
+    import java.io.FileNotFoundException;
+    import java.io.IOException;
+    import java.text.ParseException;
+     
+    public class App {
+     
+        public static void main(String[] args)  {
+            Test test = new Test();
+             
+            // Multiple catch blocks
+            try {
+                test.run();
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            } catch (ParseException e) {
+                System.out.println("Couldn't parse command file.");
+            }
+             
+            // Try multi-catch (Java 7+ only) single catch block list two exceptions
+            try {
+                test.run();
+            } catch (IOException | ParseException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+     
+            // Using polymorphism to catch the parent of all exceptions
+            try {
+                test.run();
+            } catch (Exception e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            } 
+             
+            // Important to catch exceptions in the right order!
+            // IOException cannot come first, because it's the parent
+            // of FileNotFoundException, so would catch both exceptions
+            // in this case.
+            try {
+                test.input();
+            } catch (FileNotFoundException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+    
+    
+        }
+     
+    }
 
 
