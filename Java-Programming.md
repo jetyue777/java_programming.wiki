@@ -612,4 +612,203 @@ ArrayList<?> means ArrayList of unknown type
      
     }
 
+# Runtime vs. Checked Exceptions:   
+### 2 kinds of exceptions: (2 basic kinds)   
+1. Checked Exceptions are the kind that you are forced to handle   
+2. There are exceptions that you are not forced to handle, and these are called unchecked exception or run time exception. (example is division by 0)   code compiles, but still through exception in run time. (other examples are null pointer exception, array out of bound exception)   
+    public static void main(String[] args) {
+         
+        // Null pointer exception ....
+        String text = null;
+         
+        System.out.println(text.length());
+         
+        // Arithmetic exception ... (divide by zero)
+        int value = 7/0;
+        
+        // You can actually handle RuntimeExceptions if you want to;
+        // for example, here we handle an ArrayIndexOutOfBoundsException
+        String[] texts = { "one", "two", "three" };
+ 
+        try {
+            System.out.println(texts[3]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("find exception");
+            System.out.println(e.toString());
+        }
+    }   
+
+###Less common to catch run time exceptions, because you are not forced to and they are the exceptions for fundamental flaws in your program.    
+
+# Abstract Classes:   
+### Are something you can use when you start to create class hierarchy, but you can not do anything with the BaseClass, you can only extend BaseClass and use the inherited class. (BaseClass should contain something in common for all the inherited classes)    
+
+    public abstract class Machine {
+        private int id;
+    
+        public int getId() {
+            return id;
+        }
+    
+        public void setId(int id) {
+            this.id = id;
+        }
+    
+        public abstract void start();
+    
+        public abstract void doStuff();
+    
+        public abstract void shutdown();
+    
+        public void run() {
+            start();
+            doStuff();
+            shutdown();
+        }
+    }   
+
+    public class Camera extends Machine {
+    
+        @Override
+        public void start() {
+            System.out.println("Starting camera.");
+        }
+    
+        @Override
+        public void doStuff() {
+            System.out.println("Taking a photo");
+    
+        }
+    
+        @Override
+        public void shutdown() {
+            System.out.println("Shutting down the camera.");
+    
+        }
+    
+    }    
+
+### Abstract class can have abstract methods: (force all child class to have abstract methods and implement them. But abstract class can not implement abstract methods - abstract method can not have a body. Similar to method declaration in an Interface)    
+
+A class can implement many interfaced, but can only extend only one parent class   
+
+# Reading Files With File Reader:   
+Old way of reading files: (new way is file scanner)   
+
+#Try-With-Resources: (Java 7)   
+
+    public static void main(String[] args) {
+         
+        try(Temp temp = new Temp()) {
+
+        } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+         
+         
+    }    
+
+The finally block always executes when the try block exits. This ensures that the finally block is executed even if an unexpected exception occurs. But finally is useful for more than just exception handling — it allows the programmer to avoid having cleanup code accidentally bypassed by a return, continue, or break. Putting cleanup code in a finally block is always a good practice, even when no exceptions are anticipated.   
+
+# Creating and Writing Text Files:   
+### Use BufferedWriter and FileWriter:   
+    public static void main(String[] args) {
+        File file = new File("test.txt");
+          
+        try (BufferedWriter br = new BufferedWriter(new FileWriter(file))) {
+           br.write("This is line one");
+           br.newLine();
+           br.write("This is line two");
+           br.newLine();
+           br.write("Last line.");
+        } catch (IOException e) {
+            System.out.println("Unable to read file " + file.toString());
+        }
+  
+ 
+    }   
+
+# The equals() Method:   
+### Compare two class instance objects. 
+### "==" compares two reference to objects are pointing to the same object.   
+.equals() is method inherited from the Java Object Class, need to override this method to compare.     
+
+### Don't compare non-primitive numbers with "==", use .equals() instead !!!   
+ 
+    class Person {
+        private int id;
+        private String name;
+    
+        public Person(int id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+    
+        @Override
+        public String toString() {
+            return "Person [id=" + id + ", name=" + name + "]";
+        }
+    
+        @Override
+        public int hashCode() {
+            final int prime = 31;
+            int result = 1;
+            result = prime * result + id;
+            result = prime * result + ((name == null) ? 0 : name.hashCode());
+            return result;
+        }
+    
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj)
+                return true;
+            if (obj == null)
+                return false;
+            if (getClass() != obj.getClass())
+                return false;
+            Person other = (Person) obj;
+            if (id != other.id)
+                return false;
+            if (name == null) {
+                if (other.name != null)
+                    return false;
+            } else if (!name.equals(other.name))
+                return false;
+            return true;
+        }
+    
+    
+    }
+    
+    public class App {
+    
+        public static void main(String[] args) {
+    
+            System.out.println(new Object());
+    
+            Person person1 = new Person(5, "Bob");
+            Person person2 = new Person(5, "Bob");
+    
+    
+            System.out.println(person1.equals(person2));
+    
+    
+            String text1 = "Hello";
+            String text2 = "Hellodfadf".substring(0, 5);
+    
+            System.out.println(text2);
+    
+            System.out.println(text1.equals(text2));    //true
+            System.out.println(text1 == text2);    //false, different objects
+    
+    
+        }
+    
+    }   
+
+
+
+
+
 
