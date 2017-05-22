@@ -808,7 +808,142 @@ The finally block always executes when the try block exits. This ensures that th
     }   
 
 
+# Inner Classes:   
+    public class App {
+     
+         
+        public static void main(String[] args) {
+         
+            Robot robot = new Robot(7);
+            robot.start();
+             
+            // The syntax below will only work if Brain is
+            // declared public. It is quite unusual to do this.
+            Robot.Brain brain = robot.new Brain();  //very less common
+            brain.think();      //less common
+             
+            // This is very typical Java syntax, using
+            // a static inner class.
+            Robot.Battery battery = new Robot.Battery();  //pretty common
+            battery.charge();
+        }
+     
+    }   
 
+    public class Robot {
+    
+        private int id;
+    
+        // Non-static nested classes have access to the enclosing
+        // class's instance data. E.g. implement Iterable
+        // http://www.caveofprogramming.com/java/using-iterable-java-collections-framework-video-tutorial-part-11/
+        // Use them to group functionality.
+        public class Brain {
+            public void think() {
+                System.out.println("Robot " + id + " is thinking.");
+            }
+        }
+    
+        // static inner classes do not have access to instance data.
+        // They are really just like "normal" classes, except that they are grouped
+        // within an outer class. Use them for grouping classes together.
+        public static class Battery {
+            public void charge() {
+                System.out.println("Battery charging...");
+            }
+        }
+    
+        public Robot(int id) {
+            this.id = id;
+        }
+    
+        public void start() {
+            System.out.println("Starting robot " + id);
+    
+            // Use Brain. We don't have an instance of brain
+            // until we create one. Instances of brain are 
+            // always associated with instances of Robot (the
+            // enclosing class).
+            Brain brain = new Brain();
+            brain.think();
+    
+            final String name = "Robert";
+    
+            // Sometimes it's useful to create local classes
+            // within methods. You can use them only within the method.
+            class Temp {
+                public void doSomething() {
+                    System.out.println("ID is: " + id);
+                    System.out.println("My name is " + name);
+                }
+            }
+    
+            Temp temp = new Temp();
+            temp.doSomething();
+        }
+    }   
+
+
+# Enum Types: Basic and Advanced Usage:   
+### Declaring Enum is similar to declaring class or interface in Java:   
+
+    public enum Animal {
+        CAT("Fergus"), DOG("Fido"), MOUSE("Jerry"), BILL("Noob"); //these are objects of type Animal
+    
+        private String name;
+    
+        Animal(String name) {
+            this.name = name;
+        }
+    
+        public String getName() {
+            return name;
+        }
+    
+        public String toString() {
+            return "This animal is called: " + name;
+        }
+    }      
+
+    public class App {
+    
+        public static void main(String[] args) {
+    
+            Animal animal = Animal.DOG;
+    
+            switch (animal) {
+                case CAT:
+                    System.out.println("Cat");
+                    break;
+                case DOG:
+                    System.out.println("Dog");
+                    break;
+                case MOUSE:
+                    break;
+                case BILL:
+                    System.out.println("Noob");
+                    break;
+                default:
+                    break;
+    
+            }
+    
+            System.out.println(Animal.DOG);     //toString() works
+            System.out.println("Enum name as a string: " + Animal.DOG.name()); //DOG
+    
+            System.out.println(Animal.DOG.getClass());  //Animal
+    
+            System.out.println(Animal.DOG instanceof Enum);
+    
+            System.out.println(Animal.MOUSE.getName());   //Jerry
+    
+            Animal animal2 = Animal.valueOf("CAT");
+    
+            System.out.println(animal2);    //Fergus
+    
+        }
+    
+    }   
 
 
 
