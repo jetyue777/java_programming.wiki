@@ -1105,5 +1105,327 @@ import java.io.FileNotFoundException;
         }
     }    
 
+# Linked Lists:   
+### implements List interfaces   
+Can use common List methods to manipulate the linked list (add items, remove items and so on)   
+### If you only want to add or remove items at the end of the list, use an ArrayList (most frequent case)      
+### if you want to add or remove items anywhere (beginning or mid) of the list, use a LinkedList   
+* LinkedLists consists of elements where each element has a reference to the previous and next element
+* traverse/index through a linkedList is slower than arrayList
+
+    import java.util.ArrayList;
+    import java.util.LinkedList;
+    import java.util.List;
+     
+     
+    public class App {
+     
+     
+        public static void main(String[] args) {
+            /*
+             * ArrayLists manage arrays internally.
+             * [0][1][2][3][4][5] ....
+             */
+            List<Integer> arrayList = new ArrayList<Integer>();
+             
+            /*
+             * LinkedLists consists of elements where each element
+             * has a reference to the previous and next element
+             * traverse/index through a linkedList is slower than arrayList
+             * [0]->[1]->[2] ....
+             *    <-   <-
+             */
+            List<Integer> linkedList = new LinkedList<Integer>();
+             
+            doTimings("ArrayList", arrayList);
+            doTimings("LinkedList" , linkedList);
+        }
+         
+        private static void doTimings(String type, List<Integer> list) {
+             
+            for(int i=0; i<1E5; i++) {
+                list.add(i);
+            }
+             
+            long start = System.currentTimeMillis();
+             
+    
+           /* //Add items at end of list
+            for(int i=0; i<1E5; i++) {
+                list.add(i);
+            }  //short for ArrayList, slower for LinkedList*/
+    
+             
+            // Add items elsewhere in list
+            for(int i=0; i<1E5; i++) {
+                list.add(0, i);
+            }
+            //Time taken: 3135 ms for ArrayList
+            //Time taken: 6 ms for LinkedList
+             
+            long end = System.currentTimeMillis();
+             
+            System.out.println("Time taken: " + (end - start) + " ms for " + type);
+        }
+         
+     
+     
+    }      
+
+# HashMap:   
+### After List, Map is the most useful of the Java collection classes. 
+Map is a key value pair lookup table   
+can have duplicate value in Map, but not duplicate key.   
+put/add, get/retrieve value.   
+
+### HashMap is not sorted, does not main order    
+    import java.util.HashMap;
+    import java.util.Map;
+    
+    public class App {
+     
+     
+        public static void main(String[] args) {
+     
+            HashMap<Integer, String> map = new HashMap<Integer, String>();
+             
+            map.put(5, "Five");   //add element in map (lookup table)
+            map.put(8, "Eight");
+            map.put(6, "Six");
+            map.put(4, "Four");
+            map.put(2, "Two");
+             
+            String text = map.get(6); //pass key to get value
+             
+            System.out.println(map);
+            //{2=Two, 4=Four, 5=Five, 6=Six, 8=Eight}
+    
+             
+            for(Map.Entry<Integer, String> entry: map.entrySet()) {
+                int key = entry.getKey();
+                String value = entry.getValue();
+                 
+                System.out.println(key + ": " + value);
+            }
+        }
+     
+    }   
+
+    
+# Sorted Maps:   
+### Two really good choices to implement ordered Maps:  
+LinkedHashMap<key, value>  (key value pair stays in the same order you added into the map)   
+TreeMap<key, value>  (key value pair sorted in natural order, eg 0, 1, 2, 3 for integer)   
+    import java.util.HashMap;
+    import java.util.LinkedHashMap;
+    import java.util.Map;
+    import java.util.TreeMap;
+     
+    public class App {
+     
+        public static void main(String[] args) {
+            Map<Integer, String> hashMap = new HashMap<Integer, String>();
+            Map<Integer, String> linkedHashMap = new LinkedHashMap<Integer, String>();
+            Map<Integer, String> treeMap = new TreeMap<Integer, String>();
+             
+            testMap(linkedHashMap);
+    //        9: fox
+    //        4: cat
+    //        8: dog
+    //        1: giraffe
+    //        0: swan
+    //        15: bear
+    //        6: snake
+    
+            testMap(treeMap);  //sort in natural order
+    //        0: swan
+    //        1: giraffe
+    //        4: cat
+    //        6: snake
+    //        8: dog
+    //        9: fox
+    //        15: bear
+        }
+         
+        public static void testMap(Map<Integer, String> map) {
+            map.put(9, "fox");
+            map.put(4, "cat");
+            map.put(8, "dog");
+            map.put(1, "giraffe");
+            map.put(0, "swan");
+            map.put(15, "bear");
+            map.put(6, "snake");
+             
+            for(Integer key: map.keySet()) {
+                String value = map.get(key);
+                 
+                System.out.println(key + ": " + value);
+            }
+        }
+         
+    }   
+
+# Sets:   
+### A Set is a collection that only story unique element.    
+`Set<String> set1 = new HashSet<String>(); //hashSet does not retain order`
+    
+### Set is optimized to find a particular item quickly, unlike List.    
+    import java.util.HashSet;
+    import java.util.Set;
+    import java.util.TreeSet;
+     
+    public class App {
+     
+        public static void main(String[] args) {
+     
+            // HashSet does not retain order.
+            // Set<String> set1 = new HashSet<String>();
+     
+            // LinkedHashSet remembers the order you added items in
+            // Set<String> set1 = new LinkedHashSet<String>();
+     
+            // TreeSet sorts in natural order
+            Set<String> set1 = new TreeSet<String>();
+     
+            if (set1.isEmpty()) {
+                System.out.println("Set is empty at start");
+            }
+     
+            set1.add("dog");
+            set1.add("cat");
+            set1.add("mouse");
+            set1.add("snake");
+            set1.add("bear");
+     
+            if (set1.isEmpty()) {
+                System.out.println("Set is empty after adding (no!)");
+            }
+     
+            // Adding duplicate items does nothing.
+            set1.add("mouse");
+     
+            System.out.println(set1);
+     
+            // ///////// Iteration ////////////////
+     
+            for (String element : set1) {
+                System.out.println(element);
+            }
+     
+            // ////////// Does set contains a given item? //////////
+            if (set1.contains("aardvark")) {
+                System.out.println("Contains aardvark");
+            }
+     
+            if (set1.contains("cat")) {
+                System.out.println("Contains cat");
+            }
+     
+            /// set2 contains some common elements with set1, and some new
+     
+            Set<String> set2 = new TreeSet<String>();
+     
+            set2.add("dog");
+            set2.add("cat");
+            set2.add("giraffe");
+            set2.add("monkey");
+            set2.add("ant");
+    
+            System.out.println(set2); //[ant, cat, dog, giraffe, monkey]
+    
+    
+            ////////////// Intersection ///////////////////
+             
+            Set<String> intersection = new HashSet<String>(set1);
+             
+            intersection.retainAll(set2);
+             
+            System.out.println(intersection); //[cat, dog]
+    
+    
+            ////////////// Difference /////////////////////////
+             
+            Set<String> difference = new HashSet<String>(set2);
+             
+            difference.removeAll(set1);
+            System.out.println(difference);  //[monkey, ant, giraffe]
+    
+        }
+     
+    }    
+
+# Using Custom Objects in Sets and as keys in Maps:   
+### if use custom objects in Set or as keys in Map, they can not tell if object is duplicate or not   
+Need to override Object's euqals() and hasCode() Methods - can be generated using IDE. hashCode() methods generate same hashCode for same object.   
+
+    import java.util.LinkedHashMap;
+    import java.util.Map;
+    import java.util.Objects;
+    
+    class Person {
+        private int id;
+        private String name;
+         
+        public Person(int id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+         
+        public String toString() {
+            return "{ID is: " + id + "; name is: " + name + "}";
+        }
+    
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            Person person = (Person) o;
+            return id == person.id &&
+                    Objects.equals(name, person.name);
+        }
+    
+        @Override
+        public int hashCode() {
+            return Objects.hash(id, name);
+        }
+    }
+     
+     
+    public class App {
+     
+        public static void main(String[] args) {
+             
+            Person p1 = new Person(0, "Bob");
+            Person p2 = new Person(1, "Sue");
+            Person p3 = new Person(2, "Mike");
+            Person p4 = new Person(1, "Sue");
+    
+             
+            Map<Person, Integer> map = new LinkedHashMap<Person, Integer>();
+             
+            map.put(p1, 1);
+            map.put(p2, 2);
+            map.put(p3, 3);
+            map.put(p4, 1);
+             
+            for(Person key: map.keySet()) {
+                System.out.println(key + ": " + map.get(key));
+            }
+             
+    //        Set<Person> set = new LinkedHashSet<Person>();
+    //
+    //        set.add(p1);
+    //        set.add(p2);
+    //        set.add(p3);
+    //        set.add(p4);
+    //
+    //        System.out.println(set);
+        }
+     
+    }   
+
+
+
+
 
 
