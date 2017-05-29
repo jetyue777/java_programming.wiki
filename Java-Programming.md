@@ -1424,6 +1424,376 @@ Need to override Object's euqals() and hasCode() Methods - can be generated usin
      
     }   
 
+# Sorting Lists:   
+
+    import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.Comparator;
+    import java.util.List;
+    
+    class Person {
+        private int id;
+        private String name;
+    
+        public Person(int id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+    
+        public int getId() {
+            return id;
+        }
+    
+        public void setId(int id) {
+            this.id = id;
+        }
+    
+        public String getName() {
+            return name;
+        }
+    
+        public void setName(String name) {
+            this.name = name;
+        }
+    
+        public String toString() {
+            return id + ": " + name;
+        }
+    }
+    
+    class StringLengthComparator implements Comparator<String> {
+    
+        @Override
+        public int compare(String s1, String s2) {
+    
+            int len1 = s1.length();
+            int len2 = s2.length();
+    
+            if (len1 > len2) {
+                return 1;
+            } else if (len1 < len2) {
+                return -1;
+            }
+    
+            return 0;
+        }
+    }
+    
+    class ReverseAlphabeticalComparator implements Comparator<String> {
+    
+        @Override
+        public int compare(String s1, String s2) {
+            return -s1.compareTo(s2);  //compareTo is natural ordering comparison
+        }
+    }
+    
+    public class App {
+    
+    
+        public static void main(String[] args) {
+    
+            ////////////////////// Sorting Strings ////////////////////////////////
+            List<String> animals = new ArrayList<String>();
+    
+            animals.add("tiger");
+            animals.add("lion");
+            animals.add("cat");
+            animals.add("snake");
+            animals.add("mongoose");
+            animals.add("elephant");
+    
+            //Collections.sort(animals, new StringLengthComparator());
+            Collections.sort(animals, new ReverseAlphabeticalComparator());
+    
+            for (String animal : animals) {
+                System.out.println(animal);
+            }
+    
+            ////////////////////// Sorting Numbers ////////////////////////////////
+            List<Integer> numbers = new ArrayList<Integer>();
+    
+            numbers.add(3);
+            numbers.add(36);
+            numbers.add(73);
+            numbers.add(40);
+            numbers.add(1);
+    
+            Collections.sort(numbers, new Comparator<Integer>() {
+                public int compare(Integer num1, Integer num2) {
+                    return -num1.compareTo(num2);
+                }
+            });
+    
+            for (Integer number : numbers) {
+                System.out.println(number);
+            }
+    
+            ////////////////////// Sorting arbitary objects ////////////////////////////////
+    
+            List<Person> people = new ArrayList<Person>();
+    
+            people.add(new Person(1, "Joe"));
+            people.add(new Person(3, "Bob"));
+            people.add(new Person(4, "Clare"));
+            people.add(new Person(2, "Sue"));
+    
+            // Sort in order of ID
+            Collections.sort(people, new Comparator<Person>() {
+                public int compare(Person p1, Person p2) {
+    
+                    if (p1.getId() > p2.getId()) {
+                        return 1;
+                    } else if (p1.getId() < p2.getId()) {
+                        return -1;
+                    }
+    
+                    return 0;
+                }
+            });
+    
+            for (Person person : people) {
+                System.out.println(person);
+            }
+    
+            System.out.println("n");
+            // Sort in order of name
+            Collections.sort(people, new Comparator<Person>() {
+                public int compare(Person p1, Person p2) {
+                    return p1.getName().compareTo(p2.getName());
+                }
+            });
+    
+            for (Person person : people) {
+                System.out.println(person);
+            }
+    
+        }
+    
+    }    
+
+# Natural Ordering:   
+    import java.util.ArrayList;
+    import java.util.Collection;
+    import java.util.Collections;
+    import java.util.List;
+    import java.util.SortedSet;
+    import java.util.TreeSet;
+     
+    class Person implements Comparable<Person> {   //must implements Comparable
+        //for Collections.sort(list); to work
+        //and for TreeSet to sort/work.
+        private String name;
+         
+        public Person(String name) {
+            this.name = name;
+        }
+         
+        public String toString() {
+            return name;
+        }
+     
+        @Override
+        public int hashCode() {   //need this for set - unique value
+            final int prime = 31;
+            int result = 1;
+            result = prime * result + ((name == null) ? 0 : name.hashCode());
+            return result;
+        }
+     
+        @Override
+        public boolean equals(Object obj) {   //need this for set - unique value
+            if (this == obj)
+                return true;
+            if (obj == null)
+                return false;
+            if (getClass() != obj.getClass())
+                return false;
+            final Person other = (Person) obj;
+            if (name == null) {
+                if (other.name != null)
+                    return false;
+            } else if (!name.equals(other.name))
+                return false;
+            return true;
+        }
+     
+        @Override
+        public int compareTo(Person person) {
+            int len1 = name.length();
+            int len2 = person.name.length();
+             
+            if(len1 > len2) {
+                return 1;
+            }
+            else if(len1 < len2) {
+                return -1;
+            }
+            else {
+                return name.compareTo(person.name);
+            }
+        }
+    }
+     
+    public class App {
+     
+        public static void main(String[] args) {
+            List<Person> list = new ArrayList<Person>();
+            SortedSet<Person> set = new TreeSet<Person>(); //person implements Comparable<Person>
+            //and also overrides the compareTo() methods to enable natural ordering.
+             
+            addElements(list);
+            addElements(set);
+             
+            Collections.sort(list);
+             
+            showElements(list);
+            System.out.println();
+    
+    
+            showElements(set);
+        }
+         
+        private static void addElements(Collection<Person> col) {
+            col.add(new Person("Joe"));
+            col.add(new Person("Sue"));
+            col.add(new Person("Juliet"));
+            col.add(new Person("Clare"));
+            col.add(new Person("Mike"));
+        }
+         
+        private static void showElements(Collection<Person> col) {
+            for(Person element: col) {
+                System.out.println(element);
+            }
+        }
+     
+    }
+      
+# Queues:   
+### Queues are very useful for Java multi threading    
+https://www.caveofprogramming.com/categories/java-multithreading/index.html   
+    import java.util.NoSuchElementException;
+    import java.util.Queue;
+    import java.util.concurrent.ArrayBlockingQueue;
+    
+    public class App {
+     
+        public static void main(String[] args) {
+            //  (head) <- oooooooooooooooooooooooo <- (tail) FIFO (first in, first out)
+             
+            Queue<Integer> q1 = new ArrayBlockingQueue<Integer>(3);  //need a capacity
+             
+            // Throws NoSuchElement exception --- no items in queue yet
+            // System.out.println("Head of queue is: " + q1.element());
+            //q1.element() similar to peek(), but throws exception.
+             
+            q1.add(10);
+            q1.add(20);
+            q1.add(30);
+             
+            System.out.println("Head of queue is: " + q1.element());
+             
+            try {
+                q1.add(40);
+            } catch (IllegalStateException e) {
+                System.out.println("Tried to add too many items to the queue.");
+            }
+             
+            for(Integer value: q1) {
+                System.out.println("Queue value: " + value);
+            }
+             
+            System.out.println("Removed from queue: " + q1.remove());
+            System.out.println("Removed from queue: " + q1.remove());
+            System.out.println("Removed from queue: " + q1.remove());  //remove similar to poll, but through exception
+             
+            try {
+                System.out.println("Removed from queue: " + q1.remove());
+            } catch (NoSuchElementException e) {
+                System.out.println("Tried to remove too many items from queue");
+            }
+             
+            ////////////////////////////////////////////////////////////////////
+             
+            Queue<Integer> q2 = new ArrayBlockingQueue<Integer>(2);
+             
+            System.out.println("Queue 2 peek: " + q2.peek());
+             
+            q2.offer(10);
+            q2.offer(20);
+             
+            System.out.println("Queue 2 peek: " + q2.peek());
+             
+            if(q2.offer(30) == false) {
+                System.out.println("Offer failed to add third item.");
+            }
+             
+            for(Integer value: q2) {
+                System.out.println("Queue 2 value: " + value);
+            }
+             
+            System.out.println("Queue 2 poll: " + q2.poll());
+            System.out.println("Queue 2 poll: " + q2.poll());
+            System.out.println("Queue 2 poll: " + q2.poll()); //poll similar to remove but does not through exception
+        }
+     
+    } 
+
+# Using Iterators:   
+### Another way to iterate through Collections (no for each loop before Java 5)     
+### If need to add/remove elements while iterating the Collections, for each loop won't work, need an iterator.   
+    import java.util.Iterator;
+    import java.util.LinkedList;
+     
+    public class App {
+     
+        public static void main(String[] args) {
+     
+            LinkedList<String> animals = new LinkedList<String>();
+     
+            animals.add("fox");
+            animals.add("cat");
+            animals.add("dog");
+            animals.add("rabbit");
+             
+            // "Old" way of iterating through lists (except that generics
+            // didn't exist pre Java 5). This way is still an integral part
+            // of Java; it allows you to remove items from the list
+            // and also supports the "for each" syntax behind the scenes.
+     
+            Iterator<String> it = animals.iterator();
+     
+            while (it.hasNext()) {
+                String value = it.next();
+                System.out.println(value);
+                 
+                if(value.equals("cat")) {
+                    it.remove();
+                }
+            }
+     
+            System.out.println();
+             
+            /*
+             * If you want to add items to a list while iterating through
+             * it, get a ListIterator using the .listIterator() method.
+             * ListIterator also has a previous() method, allowing you to
+             * "rewind" the iterator so that you can add items before
+             * the current item.
+             */
+     
+            // / Modern iteration, Java 5 and later; "for each" loop
+     
+            for (String animal : animals) {
+                System.out.println(animal);
+                 
+                // The following won't work; you need an iterator.
+                // Throws ConcurrentModificationException
+                // animals.remove(2);
+            }
+        }
+     
+    }    
 
 
 
