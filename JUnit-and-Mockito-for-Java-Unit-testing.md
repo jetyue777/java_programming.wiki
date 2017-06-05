@@ -1,4 +1,4 @@
-#@Test annotation:   
+# @Test annotation:   
 
 To define that a certain method is a test method, annotate it with the @Test annotation.    
 
