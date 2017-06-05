@@ -4,9 +4,9 @@ To define that a certain method is a test method, annotate it with the @Test ann
 
 This method executes the code under test. You use an assert method, provided by JUnit or another assert framework, to check an expected result versus the actual result. These method calls are typically called asserts or assert statements.    
 
-###If you are using the Maven build system, you should use the "Test" suffix for test classes. The Maven build system (via its surfire plug-in) automatically includes such classes in its test scope.    
+### If you are using the Maven build system, you should use the "Test" suffix for test classes. The Maven build system (via its surfire plug-in) automatically includes such classes in its test scope.    
 
-###JUnit assumes that all test methods can be executed in an arbitrary order.   
+### JUnit assumes that all test methods can be executed in an arbitrary order.   
 
 import org.junit.*           ===
 Import statement for using the following annotations.   
@@ -35,7 +35,7 @@ Fails if the method does not throw the named exception.
 @Test(timeout=100)
 Fails if the method takes longer than 100 milliseconds.   
 
-#Assert statements:   
+# Assert statements:   
 JUnit provides static methods to test for certain conditions via the Assert class. These assert statements typically start with assert. They allow you to specify the error message, the expected and the actual result. An assertion method compares the actual value returned by a test to the expected value. It throws an AssertionException if the comparison fails.
 
 The following table gives an overview of these methods. Parameters in [] brackets are optional and of type String.   
@@ -91,7 +91,7 @@ The @Ignore annotation allow to statically ignore a test. Alternatively you can 
 Assume.assumeFalse(System.getProperty("os.name").contains("Linux"));    
 
 
-#Mockito:   
+# Mockito:   
 Mockito is a popular mock framework which can be used in conjunction with JUnit. Mockito allows you to create and configure mock objects. Using Mockito simplifies the development of tests for classes with external dependencies significantly.    
 
 Mocking or mock frameworks allows testing the expected interaction with the mock object. You can, for example, validate that only certain methods have been called on the mock object.   
@@ -100,11 +100,11 @@ Mocking or mock frameworks allows testing the expected interaction with the mock
 1. Using the static mock() method.   
 2. Using the @Mock annotation   
 
-###when - thenReturn and when - thenThrow (use with @Mock)   
+### when - thenReturn and when - thenThrow (use with @Mock)   
      
 Mocks can return different values depending on arguments passed into a method. The when(…​.).thenReturn(…​.) method chain is used to specify a a return value for a method call with pre-defined parameters.    
 
-###doReturn - when and doThrow - when (use with @Spy)      
+### doReturn - when and doThrow - when (use with @Spy)      
 The doReturn(…​).when(…​).methodCall call chain works similar to when(…​.).thenReturn(…​.). It is useful for mocking methods which give an exception during a call   
 
 
